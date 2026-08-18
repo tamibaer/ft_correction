@@ -24,7 +24,7 @@ std::optional<geometry_msgs::msg::WrenchStamped> FtCorrectionNode::shift_to_targ
 {
   geometry_msgs::msg::WrenchStamped shifted;
   try {
-    const auto transform = tf_buffer_->lookupTransform(target_frame, msg.header.frame_id, tf2::TimePointZero);
+    const auto transform = tf_buffer_->lookupTransform(target_frame, msg.header.frame_id, msg.header.stamp);
     tf2::doTransform(msg, shifted, transform);
     shifted.header.stamp = msg.header.stamp;
   } catch (const tf2::TransformException & ex) {
