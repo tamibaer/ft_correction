@@ -9,21 +9,28 @@ endif()
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(geometry_msgs REQUIRED)
+find_package(sensor_msgs REQUIRED)
+find_package(std_msgs REQUIRED)
 find_package(tf2 REQUIRED)
 find_package(tf2_ros REQUIRED)
 find_package(tf2_geometry_msgs REQUIRED)
+find_package(kdl_parser REQUIRED)
 
 add_executable(ft_correction_node src/ft_correction_node.cpp)
 target_include_directories(ft_correction_node PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
   $<INSTALL_INTERFACE:include>
 )
+target_compile_features(ft_correction_node PUBLIC cxx_std_17)
 ament_target_dependencies(ft_correction_node
   rclcpp
   geometry_msgs
+  sensor_msgs
+  std_msgs
   tf2
   tf2_ros
   tf2_geometry_msgs
+  kdl_parser
 )
 
 install(TARGETS
@@ -33,6 +40,7 @@ install(TARGETS
 
 install(DIRECTORY
   launch
+  config
   DESTINATION share/${PROJECT_NAME}
 )
 

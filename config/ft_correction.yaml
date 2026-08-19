@@ -1,0 +1,14 @@
+ft_correction:
+  ros__parameters:
+
+    bias_force: [0.0, 0.0, 0.0]
+    bias_torque: [0.0, 0.0, 0.0]
+
+    # Robotiq 2F-85 inkl. Standard-Coupling
+    tool_mass: 0.921
+
+    # CoG: 60 mm vor der Montagefläche
+    tool_com: [0.0, 0.0, 0.060]
+
+    # [Ixx, Iyy, Izz, Ixy, Ixz, Iyz] um den CoG [kg*m^2]
+    tool_inertia: [0.00418, 0.00508, 0.00125, 0.0, 0.0, 0.0]
